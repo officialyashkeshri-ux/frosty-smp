@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), "Space Grotesk", sans-serif;
+  --font-display: var(--font-display), "Chakra Petch", sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+
+  --color-midnight: #020612;
+  --color-abyss: #050c1f;
+  --color-glacier: #0b1c36;
+  --color-frost: #7dd3fc;
+  --color-ice: #38bdf8;
+  --color-arctic: #e0f2fe;
+}
+
+:root {
+  --bg-midnight: #020612;
+  --bg-abyss: #050c1f;
+  --frost-glow: #38bdf8;
+  --ice-bright: #bae6fd;
+  --text-primary: #ecf6ff;
+  --text-muted: #93b4d4;
+}
+
+html,
+body {
+  background-color: var(--bg-midnight);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* Custom crystalline scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020612;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.45), rgba(14, 116, 144, 0.45));
+  border-radius: 999px;
+  border: 2px solid #020612;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(125, 211, 252, 0.75), rgba(56, 189, 248, 0.65));
+}
+
+/* Cinematic aurora shimmer animation */
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+    opacity: 0.62;
+  }
+}
+
+.aurora-layer {
+  animation: aurora-drift 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Animated crystalline glint sweep */
+@keyframes ice-glint {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%,
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+.ice-glint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(224, 242, 254, 0.22),
+    rgba(125, 211, 252, 0.35),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  animation: ice-glint 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Subtle pulsing frost light for launch status */
+@keyframes frost-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 34px rgba(125, 211, 252, 0.55);
+  }
+}
+
+.frost-pulse {
+  animation: frost-pulse 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-layer,
+  .ice-glint::after,
+  .frost-pulse {
+    animation: none;
+  }
+}
+
+/* Chamfered gaming silhouette utility */
+.clip-shard {
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 18px) 0%,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    0% 18px
+  );
+}
+
+.clip-shard-sm {
+  clip-path: polygon(
+    10px 0%,
+    calc(100% - 10px) 0%,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0% calc(100% - 10px),
+    0% 10px
+  );
+}
+
+.text-shadow-ice {
+  text-shadow:
+    0 0 28px rgba(56, 189, 248, 0.45),
+    0 8px 32px rgba(2, 6, 18, 0.92);
+}
+
+.text-shadow-hero {
+  text-shadow:
+    0 2px 12px rgba(2, 6, 18, 0.95),
+    0 0 42px rgba(56, 189, 248, 0.38);
+}
+
+.frost-panel {
+  background: linear-gradient(
+    160deg,
+    rgba(10, 26, 52, 0.72) 0%,
+    rgba(3, 10, 24, 0.84) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.14),
+    0 24px 60px rgba(0, 4, 16, 0.6);
+}
