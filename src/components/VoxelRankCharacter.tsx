@@ -107,12 +107,16 @@ export function VoxelRankCharacter({
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: "default",
+      });
     } catch {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -465,10 +469,32 @@ export function VoxelRankCharacter({
     };
     window.addEventListener("resize", onResize);
 
+    // Pause animation when card is off-screen or browser tab is hidden
+    let inView = false;
+    let isTabVisible = !document.hidden;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? false;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(container);
+
+    const onVisibility = () => {
+      isTabVisible = !document.hidden;
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    // Render one initial crisp frame immediately
+    renderer.render(scene, camera);
+
     const clock = new THREE.Clock();
     let frameId = 0;
 
     const animate = () => {
+      frameId = window.requestAnimationFrame(animate);
+      if (!inView || !isTabVisible) return;
+
       const t = clock.getElapsedTime();
       if (!isDragging) {
         targetRotY += 0.0055;
@@ -481,12 +507,13 @@ export function VoxelRankCharacter({
         child.rotation.y = t * 1.3 + idx;
       });
       renderer.render(scene, camera);
-      frameId = window.requestAnimationFrame(animate);
     };
     animate();
 
     return () => {
       window.cancelAnimationFrame(frameId);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       el.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
