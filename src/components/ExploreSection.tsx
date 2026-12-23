@@ -195,8 +195,9 @@ export function ExploreSection() {
                 key={realm.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.25 }}
+                whileHover={{ y: -5, scale: 1.03 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ duration: 0.2 }}
                 className={`relative h-28 sm:h-32 overflow-hidden clip-shard-sm text-left cursor-pointer border transition-all group ${
                   isActive
                     ? "border-sky-300/80 shadow-[0_0_24px_rgba(56,189,248,0.38)]"

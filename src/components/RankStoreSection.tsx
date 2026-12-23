@@ -250,7 +250,9 @@ export function RankStoreSection() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -6 }}
-              className="relative flex flex-col clip-shard border overflow-hidden transition-shadow duration-300"
+              className={`relative flex flex-col clip-shard border overflow-hidden transition-shadow duration-300 ${
+                rank.ultimate ? "ice-glint" : ""
+              }`}
               style={{
                 borderColor: rank.border,
                 background: rank.bgTint,
@@ -289,7 +291,12 @@ export function RankStoreSection() {
                     </h3>
                   </div>
                   {rank.ultimate && (
-                    <Crown className="w-6 h-6 text-sky-200 shrink-0 drop-shadow-[0_0_12px_rgba(125,211,252,0.8)]" />
+                    <motion.div
+                      animate={{ y: [0, -3, 0] }}
+                      transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                    >
+                      <Crown className="w-6 h-6 text-sky-200 shrink-0 drop-shadow-[0_0_12px_rgba(125,211,252,0.8)]" />
+                    </motion.div>
                   )}
                 </div>
 
@@ -327,10 +334,12 @@ export function RankStoreSection() {
                 </ul>
 
                 {/* Purchase Button */}
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => handleOpenPurchase(rank)}
-                  className="w-full clip-shard-sm py-3.5 px-4 font-display font-bold text-xs uppercase tracking-[0.16em] whitespace-nowrap transition-all cursor-pointer flex items-center justify-center gap-2 hover:brightness-110"
+                  className="w-full clip-shard-sm py-3.5 px-4 font-display font-bold text-xs uppercase tracking-[0.16em] whitespace-nowrap transition-shadow cursor-pointer flex items-center justify-center gap-2 hover:brightness-110"
                   style={{
                     background: rank.ultimate
                       ? "linear-gradient(90deg, #e0f2fe, #ffffff, #7dd3fc)"
@@ -343,7 +352,7 @@ export function RankStoreSection() {
                 >
                   <ShoppingBag className="w-4 h-4 shrink-0" />
                   <span>{rank.ultimate ? "Buy Ultimate Rank" : `Purchase ${rank.name}`}</span>
-                </button>
+                </motion.button>
               </div>
             </motion.div>
           ))}

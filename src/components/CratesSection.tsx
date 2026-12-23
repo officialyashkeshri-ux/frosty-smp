@@ -320,17 +320,23 @@ export function CratesSection() {
                   </div>
 
                   {/* Glowing crate icon pedestal */}
-                  <div
-                    className="relative mx-auto my-2 w-22 h-22 clip-shard flex items-center justify-center border transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+                  <motion.div
+                    whileHover={{ scale: 1.09, rotate: 3 }}
+                    transition={{ type: "spring", stiffness: 320, damping: 20 }}
+                    className="relative mx-auto my-2 w-22 h-22 clip-shard flex items-center justify-center border"
                     style={{
                       borderColor: crate.border,
                       background: `radial-gradient(circle, ${crate.glow} 0%, rgba(2,6,18,0.85) 72%)`,
                     }}
                   >
-                    <span className="text-5xl drop-shadow-[0_6px_18px_rgba(0,0,0,0.6)]">
+                    <motion.span
+                      animate={{ y: [0, -4, 0] }}
+                      transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+                      className="text-5xl drop-shadow-[0_6px_18px_rgba(0,0,0,0.6)]"
+                    >
                       {crate.emoji}
-                    </span>
-                  </div>
+                    </motion.span>
+                  </motion.div>
 
                   <h3 className="mt-3 text-center font-display font-bold uppercase text-xl tracking-[0.1em] text-white">
                     {crate.name}
@@ -365,10 +371,12 @@ export function CratesSection() {
 
                   {/* Dual Actions: Buy Key + Open Preview */}
                   <div className="mt-4 grid grid-cols-2 gap-2">
-                    <button
+                    <motion.button
                       type="button"
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => openBuyModal(crate)}
-                      className="clip-shard-sm py-2.5 px-2 font-display font-bold text-[11px] uppercase tracking-[0.14em] text-[#021024] hover:brightness-110 transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
+                      className="clip-shard-sm py-2.5 px-2 font-display font-bold text-[11px] uppercase tracking-[0.14em] text-[#021024] hover:brightness-110 transition-shadow cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
                       style={{
                         background: `linear-gradient(90deg, ${crate.primary}, ${crate.secondary})`,
                         boxShadow: `0 0 18px ${crate.glow}`,
@@ -376,17 +384,19 @@ export function CratesSection() {
                     >
                       <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
                       <span>Buy Key</span>
-                    </button>
+                    </motion.button>
 
-                    <button
+                    <motion.button
                       type="button"
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => openCrateModal(crate)}
-                      className="clip-shard-sm py-2.5 px-2 font-mono font-semibold text-[11px] uppercase tracking-[0.14em] text-white bg-[#030b1d]/85 hover:bg-white/10 border transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
+                      className="clip-shard-sm py-2.5 px-2 font-mono font-semibold text-[11px] uppercase tracking-[0.14em] text-white bg-[#030b1d]/85 hover:bg-white/10 border transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
                       style={{ borderColor: crate.border }}
                     >
                       <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: crate.primary }} />
                       <span>Open</span>
-                    </button>
+                    </motion.button>
                   </div>
                 </div>
               </motion.div>
