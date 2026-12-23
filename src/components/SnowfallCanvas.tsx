@@ -20,8 +20,17 @@ interface SnowParticle {
  * - Uses DPR 1 for crisp soft snow at a fraction of the GPU fillrate.
  * - Auto-pauses when the browser tab is hidden.
  */
-export function SnowfallCanvas() {
+interface SnowfallCanvasProps {
+  blizzardMode?: boolean;
+}
+
+export function SnowfallCanvas({ blizzardMode = false }: SnowfallCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const blizzardRef = useRef(blizzardMode);
+
+  useEffect(() => {
+    blizzardRef.current = blizzardMode;
+  }, [blizzardMode]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -50,7 +59,7 @@ export function SnowfallCanvas() {
     resize();
 
     const isMobile = width < 768;
-    const count = isMobile ? 36 : 70;
+    const count = isMobile ? 44 : 85;
 
     const particles: SnowParticle[] = Array.from({ length: count }, () => {
       const z = 0.28 + Math.random() * 0.72;
@@ -86,13 +95,20 @@ export function SnowfallCanvas() {
       animId = window.requestAnimationFrame(render);
       if (!isTabVisible) return;
 
-      time += 0.014;
+      const storm = blizzardRef.current;
+      const speedMult = storm ? 3.2 : 1;
+      const windPush = storm ? 3.6 : 0;
+
+      time += storm ? 0.032 : 0.014;
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.y += p.speedY;
-        p.x += p.speedX + Math.sin(time + p.driftPhase) * p.driftAmp + pointerX * p.z * 0.35;
+        p.y += p.speedY * speedMult;
+        p.x +=
+          (p.speedX + windPush * p.z) +
+          Math.sin(time + p.driftPhase) * p.driftAmp +
+          pointerX * p.z * (storm ? 0.9 : 0.35);
 
         if (p.y > height + 8) {
           p.y = -8;
@@ -101,11 +117,12 @@ export function SnowfallCanvas() {
         if (p.x > width + 8) p.x = -8;
         if (p.x < -8) p.x = width + 8;
 
+        const alpha = storm ? Math.min(1, p.opacity * 1.25) : p.opacity;
         if (p.isPixel) {
-          ctx.fillStyle = `rgba(186, 230, 253, ${p.opacity})`;
+          ctx.fillStyle = `rgba(186, 230, 253, ${alpha})`;
           ctx.fillRect(p.x, p.y, p.size, p.size);
         } else {
-          ctx.fillStyle = `rgba(224, 242, 254, ${p.opacity})`;
+          ctx.fillStyle = `rgba(224, 242, 254, ${alpha})`;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
           ctx.fill();
